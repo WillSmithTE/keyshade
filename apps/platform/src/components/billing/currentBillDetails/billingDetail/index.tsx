@@ -60,7 +60,11 @@ export default function BillingDetail({
   const calculateCompoundedPrice = () => {
     const isAnnual = currentSubscription?.isAnnual
     const monthsPaid = isAnnual ? 12 : 1
-    return calculateTotalSeatPrice() * monthsPaid
+    return (calculateTotalSeatPrice() * monthsPaid).toFixed(2)
+  }
+
+  const billingPeriodLabel = () => {
+    return currentSubscription?.isAnnual ? '(12 months)' : '(1 month)'
   }
 
   const planPrice = (): `$${number}` => {
@@ -209,11 +213,11 @@ export default function BillingDetail({
           />
           <BillingDetailRow
             label="Total price for seats"
-            value={`$${calculateTotalSeatPrice()}`}
+            value={`$${calculateTotalSeatPrice().toFixed(2)}`}
           />
           <BillingDetailRow
             label="Compounded price"
-            value={`$${calculateCompoundedPrice()}`}
+            value={`$${calculateCompoundedPrice()} ${billingPeriodLabel()}`}
           />
           <BillingDetailRow
             label="Next Billing Date"
